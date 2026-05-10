@@ -1292,8 +1292,7 @@ class HtmlWebpackPlugin {
 
     const validationErrors = this.validateOptions(allChunkNames);
     if (validationErrors.length) {
-      // TODO throw error in the next major release
-      compilation.warnings.push(...validationErrors);
+      compilation.errors.push(...validationErrors);
     }
 
     const filteredEntryNames = this.filterEntryChunks(

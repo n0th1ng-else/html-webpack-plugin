@@ -34,22 +34,19 @@ function testHtmlPlugin(
   outputFile,
   done,
   expectErrors,
-  expectWarnings,
 ) {
   outputFile = outputFile || "index.html";
   webpack(webpackConfig, (err, stats) => {
     expect(err).toBeFalsy();
     const compilationErrors = (stats.compilation.errors || []).join("\n");
     if (expectErrors) {
-      expect(compilationErrors).not.toBe("");
+      if (typeof expectErrors === "boolean") {
+        expect(compilationErrors).not.toBe("");
+      } else {
+        expect(compilationErrors).toMatch(expectErrors);
+      }
     } else {
       expect(compilationErrors).toBe("");
-    }
-    const compilationWarnings = (stats.compilation.warnings || []).join("\n");
-    if (expectWarnings) {
-      expect(compilationWarnings).toMatch(expectWarnings);
-    } else {
-      expect(compilationWarnings).toBe("");
     }
     if (outputFile instanceof RegExp) {
       const fileNames = Object.keys(stats.compilation.assets);
@@ -3071,7 +3068,6 @@ describe("HtmlWebpackPlugin", () => {
       [],
       null,
       done,
-      false,
       /HtmlWebpackPlugin: The chunk 'non_existent_chunk' provided in the 'options.chunks' option was not found in the compilation results/,
     );
   });
@@ -3099,7 +3095,6 @@ describe("HtmlWebpackPlugin", () => {
       [],
       null,
       done,
-      false,
       /HtmlWebpackPlugin: The chunk 'non_existent_chunk' provided in the 'options.excludeChunks' option was not found in the compilation results/,
     );
   });
